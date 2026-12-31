@@ -252,7 +252,7 @@ function ContactView() {
         <div className="contact-top reveal is-visible"><span className="eyebrow"><span className="section-number">06</span> / CONTACT</span><span className="contact-index">GOOD WORK STARTS WITH A GOOD QUESTION.</span></div>
         <div className="contact-main reveal is-visible"><h1>Have a tricky<br />problem? <span>Let’s talk.</span></h1><p>Tell me what you’re working on. I’d love to hear about the problem, the people it affects, and what a better solution might look like.</p><div className="contact-actions"><a className="button button-primary button-large" href={`mailto:${EMAIL}`}>Start a conversation <ArrowUpRight size={18} /></a><button className="copy-email" onClick={copyEmail} aria-label="Copy email address to clipboard">{copied ? <Check size={16} /> : <Mail size={16} />} {copied ? 'Copied to clipboard' : EMAIL}</button></div></div>
         <div className="contact-form-panel reveal">
-          <div className="contact-form-intro"><span className="eyebrow">MESSAGE FORM</span><h2>Send a note.</h2><p>{accessKey ? 'Send a message directly from this form. Your details are processed by Web3Forms and delivered to my inbox.' : 'Fill in the details to open a draft in your email app. Review it and press send there.'}</p></div>
+          <div className="contact-form-intro"><span className="eyebrow">MESSAGE FORM</span><h2>Send a note.</h2></div>
           <form className="contact-form" onSubmit={sendMessage} onChange={() => { if (submission.state !== 'sending') setSubmission({ state: 'idle', message: '' }); }}>
             <div className="contact-form-row">
               <label>Your name<input name="name" autoComplete="name" placeholder="Name" required maxLength={80} /></label>
@@ -264,7 +264,7 @@ function ContactView() {
             </div>
             <label>Message<textarea name="message" rows={5} placeholder="Tell me about your project or question…" required maxLength={1500} /></label>
             <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="form-honeypot" aria-hidden="true" />
-            <div className="contact-form-actions"><button className="button button-primary" type="submit" disabled={submission.state === 'sending'}>{submission.state === 'sending' ? 'Sending…' : accessKey ? 'Send message' : 'Open email draft'} <ArrowUpRight size={16} /></button><span role="status" aria-live="polite" className={`form-status ${submission.state}`}>{submission.message || (accessKey ? 'Delivered through Web3Forms.' : 'Your email app handles sending.')}</span></div>
+            <div className="contact-form-actions"><button className="button button-primary" type="submit" disabled={submission.state === 'sending'}>{submission.state === 'sending' ? 'Sending…' : accessKey ? 'Send message' : 'Open email draft'} <ArrowUpRight size={16} /></button><span role="status" aria-live="polite" className={`form-status ${submission.state}`}>{submission.message}</span></div>
           </form>
         </div>
         <div className="contact-links reveal">
